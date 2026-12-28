@@ -1,0 +1,1808 @@
+{
+  "plan_version": 1,
+  "title": "Machine-readable lab test plan, 14 cores",
+  "source": "verify lists in panel core-requirements docs + PR #40 scenarios S1-S10",
+  "server_execution": "not run; servers are time-limited and gated by Senior Manager readiness checklist",
+  "prerequisites": [
+    "Iran + foreign lab servers (time-limited)",
+    "readiness checklist approved by Senior Manager",
+    "iperf3 reviewed (ESnet, BSD-3), install only in lab phase"
+  ],
+  "cores": [
+    {
+      "core": "ctunnel",
+      "method_count": 49,
+      "server_prerequisite": "iran+foreign pair",
+      "scenarios": [
+        {
+          "id": "ctunnel-provisioning_to_up",
+          "scenario": "provisioning -> up with data-plane probe on both ends",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "ctunnel-link_cut",
+          "scenario": "link cut -> down or failover, never stale up",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "ctunnel-process_death",
+          "scenario": "process death -> down/recovering with process_died cause",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "ctunnel-loss_steps",
+          "scenario": "loss steps -> degraded at threshold, packet_loss_breach",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "ctunnel-delay_jitter",
+          "scenario": "delay/jitter injection -> reported rtt/jitter, breach causes",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "ctunnel-unsupported_method",
+          "scenario": "unsupported method -> partial/not_executed, null metrics",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "ctunnel-stale_feed",
+          "scenario": "stale feed -> unknown after stale_after_s",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "ctunnel-benchmark_recommend",
+          "scenario": "benchmark recommends only; apply needs approval_id",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "ctunnel-checksum_mismatch",
+          "scenario": "artifact checksum mismatch -> core error, fail-closed",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "ctunnel-leak_audit",
+          "scenario": "payload/log leak audit: no secrets, no raw IPs",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "ctunnel-verify-1",
+          "scenario": "kernel privilege/CAP_NET_ADMIN per family",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "ctunnel-verify-2",
+          "scenario": "raw-IP protocol passage",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "ctunnel-verify-3",
+          "scenario": "L2 broadcast/loop bound",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "ctunnel-verify-4",
+          "scenario": "inner_mtu = path_mtu - overhead per method",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        }
+      ]
+    },
+    {
+      "core": "frp",
+      "method_count": 16,
+      "server_prerequisite": "iran+foreign pair",
+      "scenarios": [
+        {
+          "id": "frp-provisioning_to_up",
+          "scenario": "provisioning -> up with data-plane probe on both ends",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "frp-link_cut",
+          "scenario": "link cut -> down or failover, never stale up",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "frp-process_death",
+          "scenario": "process death -> down/recovering with process_died cause",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "frp-loss_steps",
+          "scenario": "loss steps -> degraded at threshold, packet_loss_breach",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "frp-delay_jitter",
+          "scenario": "delay/jitter injection -> reported rtt/jitter, breach causes",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "frp-unsupported_method",
+          "scenario": "unsupported method -> partial/not_executed, null metrics",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "frp-stale_feed",
+          "scenario": "stale feed -> unknown after stale_after_s",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "frp-benchmark_recommend",
+          "scenario": "benchmark recommends only; apply needs approval_id",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "frp-checksum_mismatch",
+          "scenario": "artifact checksum mismatch -> core error, fail-closed",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "frp-leak_audit",
+          "scenario": "payload/log leak audit: no secrets, no raw IPs",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "frp-verify-1",
+          "scenario": "xtcp NAT punch failure typed cause, no silent fallback",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "frp-verify-2",
+          "scenario": "stcp/sudp secret handling",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        }
+      ]
+    },
+    {
+      "core": "backhaul",
+      "method_count": 8,
+      "server_prerequisite": "iran+foreign pair",
+      "scenarios": [
+        {
+          "id": "backhaul-provisioning_to_up",
+          "scenario": "provisioning -> up with data-plane probe on both ends",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "backhaul-link_cut",
+          "scenario": "link cut -> down or failover, never stale up",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "backhaul-process_death",
+          "scenario": "process death -> down/recovering with process_died cause",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "backhaul-loss_steps",
+          "scenario": "loss steps -> degraded at threshold, packet_loss_breach",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "backhaul-delay_jitter",
+          "scenario": "delay/jitter injection -> reported rtt/jitter, breach causes",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "backhaul-unsupported_method",
+          "scenario": "unsupported method -> partial/not_executed, null metrics",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "backhaul-stale_feed",
+          "scenario": "stale feed -> unknown after stale_after_s",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "backhaul-benchmark_recommend",
+          "scenario": "benchmark recommends only; apply needs approval_id",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "backhaul-checksum_mismatch",
+          "scenario": "artifact checksum mismatch -> core error, fail-closed",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "backhaul-leak_audit",
+          "scenario": "payload/log leak audit: no secrets, no raw IPs",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "backhaul-verify-1",
+          "scenario": "IPv6-only endpoint -> method_unsupported",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "backhaul-verify-2",
+          "scenario": "ws edge_ip health through tunnel",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        }
+      ]
+    },
+    {
+      "core": "rathole",
+      "method_count": 6,
+      "server_prerequisite": "iran+foreign pair",
+      "scenarios": [
+        {
+          "id": "rathole-provisioning_to_up",
+          "scenario": "provisioning -> up with data-plane probe on both ends",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "rathole-link_cut",
+          "scenario": "link cut -> down or failover, never stale up",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "rathole-process_death",
+          "scenario": "process death -> down/recovering with process_died cause",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "rathole-loss_steps",
+          "scenario": "loss steps -> degraded at threshold, packet_loss_breach",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "rathole-delay_jitter",
+          "scenario": "delay/jitter injection -> reported rtt/jitter, breach causes",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "rathole-unsupported_method",
+          "scenario": "unsupported method -> partial/not_executed, null metrics",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "rathole-stale_feed",
+          "scenario": "stale feed -> unknown after stale_after_s",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "rathole-benchmark_recommend",
+          "scenario": "benchmark recommends only; apply needs approval_id",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "rathole-checksum_mismatch",
+          "scenario": "artifact checksum mismatch -> core error, fail-closed",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "rathole-leak_audit",
+          "scenario": "payload/log leak audit: no secrets, no raw IPs",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "rathole-verify-1",
+          "scenario": "noise/TLS handshake failure cause",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "rathole-verify-2",
+          "scenario": "UDP idle silence is not down",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        }
+      ]
+    },
+    {
+      "core": "chisel",
+      "method_count": 1,
+      "server_prerequisite": "iran+foreign pair",
+      "scenarios": [
+        {
+          "id": "chisel-provisioning_to_up",
+          "scenario": "provisioning -> up with data-plane probe on both ends",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "chisel-link_cut",
+          "scenario": "link cut -> down or failover, never stale up",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "chisel-process_death",
+          "scenario": "process death -> down/recovering with process_died cause",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "chisel-loss_steps",
+          "scenario": "loss steps -> degraded at threshold, packet_loss_breach",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "chisel-delay_jitter",
+          "scenario": "delay/jitter injection -> reported rtt/jitter, breach causes",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "chisel-unsupported_method",
+          "scenario": "unsupported method -> partial/not_executed, null metrics",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "chisel-stale_feed",
+          "scenario": "stale feed -> unknown after stale_after_s",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "chisel-benchmark_recommend",
+          "scenario": "benchmark recommends only; apply needs approval_id",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "chisel-checksum_mismatch",
+          "scenario": "artifact checksum mismatch -> core error, fail-closed",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "chisel-leak_audit",
+          "scenario": "payload/log leak audit: no secrets, no raw IPs",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "chisel-verify-1",
+          "scenario": "HTTP/WS upgrade through middlebox",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "chisel-verify-2",
+          "scenario": "remote port collision handling",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        }
+      ]
+    },
+    {
+      "core": "wstunnel",
+      "method_count": 2,
+      "server_prerequisite": "iran+foreign pair",
+      "scenarios": [
+        {
+          "id": "wstunnel-provisioning_to_up",
+          "scenario": "provisioning -> up with data-plane probe on both ends",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "wstunnel-link_cut",
+          "scenario": "link cut -> down or failover, never stale up",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "wstunnel-process_death",
+          "scenario": "process death -> down/recovering with process_died cause",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "wstunnel-loss_steps",
+          "scenario": "loss steps -> degraded at threshold, packet_loss_breach",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "wstunnel-delay_jitter",
+          "scenario": "delay/jitter injection -> reported rtt/jitter, breach causes",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "wstunnel-unsupported_method",
+          "scenario": "unsupported method -> partial/not_executed, null metrics",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "wstunnel-stale_feed",
+          "scenario": "stale feed -> unknown after stale_after_s",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "wstunnel-benchmark_recommend",
+          "scenario": "benchmark recommends only; apply needs approval_id",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "wstunnel-checksum_mismatch",
+          "scenario": "artifact checksum mismatch -> core error, fail-closed",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "wstunnel-leak_audit",
+          "scenario": "payload/log leak audit: no secrets, no raw IPs",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "wstunnel-verify-1",
+          "scenario": "UDP idle-timeout behavior",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "wstunnel-verify-2",
+          "scenario": "head-of-line blocking under loss",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        }
+      ]
+    },
+    {
+      "core": "gost",
+      "method_count": 37,
+      "server_prerequisite": "iran+foreign pair",
+      "scenarios": [
+        {
+          "id": "gost-provisioning_to_up",
+          "scenario": "provisioning -> up with data-plane probe on both ends",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "gost-link_cut",
+          "scenario": "link cut -> down or failover, never stale up",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "gost-process_death",
+          "scenario": "process death -> down/recovering with process_died cause",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "gost-loss_steps",
+          "scenario": "loss steps -> degraded at threshold, packet_loss_breach",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "gost-delay_jitter",
+          "scenario": "delay/jitter injection -> reported rtt/jitter, breach causes",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "gost-unsupported_method",
+          "scenario": "unsupported method -> partial/not_executed, null metrics",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "gost-stale_feed",
+          "scenario": "stale feed -> unknown after stale_after_s",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "gost-benchmark_recommend",
+          "scenario": "benchmark recommends only; apply needs approval_id",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "gost-checksum_mismatch",
+          "scenario": "artifact checksum mismatch -> core error, fail-closed",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "gost-leak_audit",
+          "scenario": "payload/log leak audit: no secrets, no raw IPs",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "gost-verify-1",
+          "scenario": "relay+icmp/tun/tap/redirect privilege",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "gost-verify-2",
+          "scenario": "iptables cleanup on stop/crash",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        }
+      ]
+    },
+    {
+      "core": "xray",
+      "method_count": 17,
+      "server_prerequisite": "iran+foreign pair",
+      "scenarios": [
+        {
+          "id": "xray-provisioning_to_up",
+          "scenario": "provisioning -> up with data-plane probe on both ends",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "xray-link_cut",
+          "scenario": "link cut -> down or failover, never stale up",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "xray-process_death",
+          "scenario": "process death -> down/recovering with process_died cause",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "xray-loss_steps",
+          "scenario": "loss steps -> degraded at threshold, packet_loss_breach",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "xray-delay_jitter",
+          "scenario": "delay/jitter injection -> reported rtt/jitter, breach causes",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "xray-unsupported_method",
+          "scenario": "unsupported method -> partial/not_executed, null metrics",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "xray-stale_feed",
+          "scenario": "stale feed -> unknown after stale_after_s",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "xray-benchmark_recommend",
+          "scenario": "benchmark recommends only; apply needs approval_id",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "xray-checksum_mismatch",
+          "scenario": "artifact checksum mismatch -> core error, fail-closed",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "xray-leak_audit",
+          "scenario": "payload/log leak audit: no secrets, no raw IPs",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "xray-verify-1",
+          "scenario": "REALITY handshake failure cause",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "xray-verify-2",
+          "scenario": "deprecated transports catalog-only",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        }
+      ]
+    },
+    {
+      "core": "sing-box",
+      "method_count": 16,
+      "server_prerequisite": "iran+foreign pair",
+      "scenarios": [
+        {
+          "id": "sing-box-provisioning_to_up",
+          "scenario": "provisioning -> up with data-plane probe on both ends",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "sing-box-link_cut",
+          "scenario": "link cut -> down or failover, never stale up",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "sing-box-process_death",
+          "scenario": "process death -> down/recovering with process_died cause",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "sing-box-loss_steps",
+          "scenario": "loss steps -> degraded at threshold, packet_loss_breach",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "sing-box-delay_jitter",
+          "scenario": "delay/jitter injection -> reported rtt/jitter, breach causes",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "sing-box-unsupported_method",
+          "scenario": "unsupported method -> partial/not_executed, null metrics",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "sing-box-stale_feed",
+          "scenario": "stale feed -> unknown after stale_after_s",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "sing-box-benchmark_recommend",
+          "scenario": "benchmark recommends only; apply needs approval_id",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "sing-box-checksum_mismatch",
+          "scenario": "artifact checksum mismatch -> core error, fail-closed",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "sing-box-leak_audit",
+          "scenario": "payload/log leak audit: no secrets, no raw IPs",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "sing-box-verify-1",
+          "scenario": "tun privilege",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "sing-box-verify-2",
+          "scenario": "GPL-3.0 distribution gate (release decision)",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        }
+      ]
+    },
+    {
+      "core": "hysteria",
+      "method_count": 2,
+      "server_prerequisite": "iran+foreign pair",
+      "scenarios": [
+        {
+          "id": "hysteria-provisioning_to_up",
+          "scenario": "provisioning -> up with data-plane probe on both ends",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "hysteria-link_cut",
+          "scenario": "link cut -> down or failover, never stale up",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "hysteria-process_death",
+          "scenario": "process death -> down/recovering with process_died cause",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "hysteria-loss_steps",
+          "scenario": "loss steps -> degraded at threshold, packet_loss_breach",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "hysteria-delay_jitter",
+          "scenario": "delay/jitter injection -> reported rtt/jitter, breach causes",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "hysteria-unsupported_method",
+          "scenario": "unsupported method -> partial/not_executed, null metrics",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "hysteria-stale_feed",
+          "scenario": "stale feed -> unknown after stale_after_s",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "hysteria-benchmark_recommend",
+          "scenario": "benchmark recommends only; apply needs approval_id",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "hysteria-checksum_mismatch",
+          "scenario": "artifact checksum mismatch -> core error, fail-closed",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "hysteria-leak_audit",
+          "scenario": "payload/log leak audit: no secrets, no raw IPs",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "hysteria-verify-1",
+          "scenario": "valid-cert TLS, no silent skip-verify",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "hysteria-verify-2",
+          "scenario": "salamander mismatch distinguishability",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        }
+      ]
+    },
+    {
+      "core": "naive",
+      "method_count": 1,
+      "server_prerequisite": "iran+foreign pair",
+      "scenarios": [
+        {
+          "id": "naive-provisioning_to_up",
+          "scenario": "provisioning -> up with data-plane probe on both ends",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "naive-link_cut",
+          "scenario": "link cut -> down or failover, never stale up",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "naive-process_death",
+          "scenario": "process death -> down/recovering with process_died cause",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "naive-loss_steps",
+          "scenario": "loss steps -> degraded at threshold, packet_loss_breach",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "naive-delay_jitter",
+          "scenario": "delay/jitter injection -> reported rtt/jitter, breach causes",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "naive-unsupported_method",
+          "scenario": "unsupported method -> partial/not_executed, null metrics",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "naive-stale_feed",
+          "scenario": "stale feed -> unknown after stale_after_s",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "naive-benchmark_recommend",
+          "scenario": "benchmark recommends only; apply needs approval_id",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "naive-checksum_mismatch",
+          "scenario": "artifact checksum mismatch -> core error, fail-closed",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "naive-leak_audit",
+          "scenario": "payload/log leak audit: no secrets, no raw IPs",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "naive-verify-1",
+          "scenario": "server-half dependency (sing-box inbound / Caddy fork)",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "naive-verify-2",
+          "scenario": "padding/concurrency bounds",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        }
+      ]
+    },
+    {
+      "core": "waterwall",
+      "method_count": 18,
+      "server_prerequisite": "iran+foreign pair",
+      "scenarios": [
+        {
+          "id": "waterwall-provisioning_to_up",
+          "scenario": "provisioning -> up with data-plane probe on both ends",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "waterwall-link_cut",
+          "scenario": "link cut -> down or failover, never stale up",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "waterwall-process_death",
+          "scenario": "process death -> down/recovering with process_died cause",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "waterwall-loss_steps",
+          "scenario": "loss steps -> degraded at threshold, packet_loss_breach",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "waterwall-delay_jitter",
+          "scenario": "delay/jitter injection -> reported rtt/jitter, breach causes",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "waterwall-unsupported_method",
+          "scenario": "unsupported method -> partial/not_executed, null metrics",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "waterwall-stale_feed",
+          "scenario": "stale feed -> unknown after stale_after_s",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "waterwall-benchmark_recommend",
+          "scenario": "benchmark recommends only; apply needs approval_id",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "waterwall-checksum_mismatch",
+          "scenario": "artifact checksum mismatch -> core error, fail-closed",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "waterwall-leak_audit",
+          "scenario": "payload/log leak audit: no secrets, no raw IPs",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "waterwall-verify-1",
+          "scenario": "node-chain recipe naming and length bound",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "waterwall-verify-2",
+          "scenario": "connection-stripe one path down -> degraded",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "waterwall-verify-3",
+          "scenario": "bgp4 never routes to real BGP peers",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        }
+      ]
+    },
+    {
+      "core": "easytier",
+      "method_count": 1,
+      "server_prerequisite": "iran+foreign pair",
+      "scenarios": [
+        {
+          "id": "easytier-provisioning_to_up",
+          "scenario": "provisioning -> up with data-plane probe on both ends",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "easytier-link_cut",
+          "scenario": "link cut -> down or failover, never stale up",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "easytier-process_death",
+          "scenario": "process death -> down/recovering with process_died cause",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "easytier-loss_steps",
+          "scenario": "loss steps -> degraded at threshold, packet_loss_breach",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "easytier-delay_jitter",
+          "scenario": "delay/jitter injection -> reported rtt/jitter, breach causes",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "easytier-unsupported_method",
+          "scenario": "unsupported method -> partial/not_executed, null metrics",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "easytier-stale_feed",
+          "scenario": "stale feed -> unknown after stale_after_s",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "easytier-benchmark_recommend",
+          "scenario": "benchmark recommends only; apply needs approval_id",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "easytier-checksum_mismatch",
+          "scenario": "artifact checksum mismatch -> core error, fail-closed",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "easytier-leak_audit",
+          "scenario": "payload/log leak audit: no secrets, no raw IPs",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "easytier-verify-1",
+          "scenario": "mesh per-peer paths, relayed = degraded/failover",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "easytier-verify-2",
+          "scenario": "public shared nodes default off",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "easytier-verify-3",
+          "scenario": "subnet export allowlist",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        }
+      ]
+    },
+    {
+      "core": "udp2raw",
+      "method_count": 4,
+      "server_prerequisite": "iran+foreign pair",
+      "scenarios": [
+        {
+          "id": "udp2raw-provisioning_to_up",
+          "scenario": "provisioning -> up with data-plane probe on both ends",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "udp2raw-link_cut",
+          "scenario": "link cut -> down or failover, never stale up",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "udp2raw-process_death",
+          "scenario": "process death -> down/recovering with process_died cause",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "udp2raw-loss_steps",
+          "scenario": "loss steps -> degraded at threshold, packet_loss_breach",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "udp2raw-delay_jitter",
+          "scenario": "delay/jitter injection -> reported rtt/jitter, breach causes",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "udp2raw-unsupported_method",
+          "scenario": "unsupported method -> partial/not_executed, null metrics",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "udp2raw-stale_feed",
+          "scenario": "stale feed -> unknown after stale_after_s",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "udp2raw-benchmark_recommend",
+          "scenario": "benchmark recommends only; apply needs approval_id",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "udp2raw-checksum_mismatch",
+          "scenario": "artifact checksum mismatch -> core error, fail-closed",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "udp2raw-leak_audit",
+          "scenario": "payload/log leak audit: no secrets, no raw IPs",
+          "acceptance": "observed status/cause matches canonical contract; metrics null-not-zero",
+          "evidence": [
+            "health payload both ends",
+            "structured log excerpt (scrubbed)",
+            "metrics payload"
+          ]
+        },
+        {
+          "id": "udp2raw-verify-1",
+          "scenario": "CAP_NET_RAW/root requirement",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "udp2raw-verify-2",
+          "scenario": "iptables RST-drop atomicity and cleanup",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        },
+        {
+          "id": "udp2raw-verify-3",
+          "scenario": "arm64 -> method_unsupported",
+          "acceptance": "verify item resolved with measured evidence or explicit blocker",
+          "evidence": [
+            "lab measurement",
+            "health/log payload"
+          ]
+        }
+      ]
+    }
+  ]
+}
